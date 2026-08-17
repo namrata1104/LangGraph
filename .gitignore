@@ -2,6 +2,7 @@ venv/
 .env
 __pycache__/
 *.pyc
-storage/chromadb/
+storage/
 .ipynb_checkpoints/
 .DS_Store
+Lufthansa Strategic Intelligence Agent.pdf

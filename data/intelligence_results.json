@@ -1,92 +1,92 @@
 {
   "risks": [
     {
-      "title": "Competition from Low-Cost Carriers",
-      "description": "Lufthansa faces intense competition from low-cost carriers like Ryanair and easyJet, making it difficult to compete on price.",
-      "evidence": "Wie gut ist die Lufthansa im Vergleich zur europäischen Konkurrenz?",
-      "severity": "High",
-      "confidence_score": 8
-    },
-    {
-      "title": "Pilot Strikes",
-      "description": "Lufthansa pilots have voted to strike in a pensions dispute, which could lead to significant disruptions and losses for the airline.",
-      "evidence": "Germany news  Lufthansa pilots back strike action - dw.com",
+      "title": "Fuel Price Volatility",
+      "description": "Lufthansa’s 2026 profit outlook is heavily dependent on jet fuel costs, which have shown significant volatility in recent years. Sudden spikes in fuel prices could erode margins and delay planned efficiency gains.",
+      "evidence": "Lufthansa warns 2026 profits could fall amid fuel price volatility - The Business Times",
       "severity": "High",
       "confidence_score": 9
     },
     {
-      "title": "Competition from New Airlines",
-      "description": "Lufthansa faces competition from new airlines like Air Belgium, which could further erode its market share.",
-      "evidence": "Lufthansa bekommt Konkurrenz durch Air Belgium - DER SPIEGEL",
+      "title": "Jet Crack Impact on Fuel Supply",
+      "description": "The jet crack phenomenon can disrupt fuel supply chains, leading to higher procurement costs and potential operational delays. This adds an additional layer of uncertainty to fuel pricing and availability.",
+      "evidence": "Lufthansa worried about jet crack - effect on fuel prices - AirInsight",
       "severity": "Medium",
-      "confidence_score": 6
+      "confidence_score": 8
     },
     {
-      "title": "Economic Uncertainty and Competition from Premium Airlines",
-      "description": "Lufthansa's premium airline, Swiss, competes with other high-end airlines, making it challenging for Lufthansa to maintain its market share.",
-      "evidence": "Lufthansa wagt nach Gewinnrückgang und Corona keine... - airliners.de",
+      "title": "Geopolitical Risks",
+      "description": "Ongoing geopolitical tensions, sanctions, and regional conflicts can affect route networks, fuel sourcing, and regulatory approvals, posing a significant threat to Lufthansa’s revenue streams.",
+      "evidence": "Lufthansa Stock Tumbles Despite Record Earnings as Geopolitical and Labor Risks Cloud Outlook - AskTraders",
+      "severity": "High",
+      "confidence_score": 9
+    },
+    {
+      "title": "Labor Risks",
+      "description": "Potential strikes or labor disputes among pilots, cabin crew, and ground staff could disrupt operations, increase costs, and damage the airline’s reputation.",
+      "evidence": "Lufthansa Stock Tumbles Despite Record Earnings as Geopolitical and Labor Risks Cloud Outlook - AskTraders",
       "severity": "Medium",
-      "confidence_score": 5
+      "confidence_score": 7
     }
   ],
   "opportunities": [
     {
-      "title": "AI-Powered Flight Profile Transmission",
-      "description": "Lufthansa Group will equip new Airbus A320neo and A321neo aircraft with automated flight profile transmission technology, enhancing operational efficiency and sustainability.",
-      "evidence": "Innovation driver  Lufthansa Group invests in new technology to....",
-      "impact": "High",
-      "confidence_score": "8"
-    },
-    {
-      "title": "Trend Forecasting and Strategic Innovation",
-      "description": "Lufthansa's Innovation Hub is leveraging trend forecasting to drive strategic innovation, enabling the airline to stay ahead of industry trends and capitalize on emerging opportunities.",
-      "evidence": "Trend Forecasting Case Study - Lufthansa Innovation Hub   Feedly",
-      "impact": "Medium",
-      "confidence_score": "7"
-    },
-    {
-      "title": "AI-Based MRO Innovation",
-      "description": "Lufthansa Technik Philippines is encouraging AI-based innovation in the maintenance, repair, and overhaul (MRO) sector, with a focus on exploring cutting-edge AI technologies.",
-      "evidence": "Lufthansa Technik Philippines encourages AI-based innovation",
-      "impact": "Medium",
-      "confidence_score": "6"
-    },
-    {
-      "title": "Digital Transformation through Strategic Partnerships",
-      "description": "Lufthansa Group is accelerating its digital transformation strategy through strategic partnerships, such as the extended partnership with PROS, to drive business growth and improve operational efficiency.",
-      "evidence": "PROS and Lufthansa Group Extend Strategic Partnership - Business Wire",
-      "impact": "High",
-      "confidence_score": "9"
-    }
-  ],
-  "trends": [
-    {
-      "title": "Digitalization of Technical Fleet Management",
-      "description": "Lufthansa is investing in digital systems to streamline and optimize technical fleet management processes.",
-      "evidence": "Newsroom Lufthansa Group - PressPage: Newsroom Lufthansa Group - PressPage",
+      "title": "Digital Customer Engagement via Chatbots",
+      "description": "Leverage consumer‑friendly platforms such as Facebook Messenger to deploy AI‑powered chatbots, improving booking, support, and upselling. This reduces operational costs and enhances real‑time customer interaction.",
+      "evidence": "Lufthansa CIO Dr Roland Schütz describes the airline’s digital… chatbot created for the Facebook Messenger platform",
       "impact": "High",
       "confidence_score": 9
     },
     {
-      "title": "Fleet Modernization",
-      "description": "Lufthansa is undergoing comprehensive fleet modernization as part of its transformation strategy.",
-      "evidence": "Lufthansa - Strategic Analysis and Outlook Report 2026: Lufthansa - Strategic Analysis and Outlook Report 2026",
+      "title": "Accelerate Fleet Modernisation for CO₂ Targets",
+      "description": "Invest in newer, fuel‑efficient aircraft to meet ambitious CO₂ reduction goals and secure top sustainability ratings. Modern fleets also lower maintenance costs and improve passenger experience.",
+      "evidence": "Nachhaltigkeit bei der Lufthansa Group – Spitzenbewertungen und ehrgeizige CO₂‑Ziele durch moderne Flottenstrategien",
+      "impact": "High",
+      "confidence_score": 9
+    },
+    {
+      "title": "Adopt Sustainable Aviation Fuel & Carbon Removal",
+      "description": "Integrate SAF into cargo and passenger operations while pursuing carbon‑removal projects to offset residual emissions. This positions Lufthansa as an industry leader in climate‑responsible aviation.",
+      "evidence": "VIDEO 5 Nachhaltigkeit bei Lufthansa Cargo – Sustainable Aviation Fuel; Behind Deep Sky Lufthansa’s New Carbon Removal Strategy",
       "impact": "High",
       "confidence_score": 8
     },
     {
-      "title": "Sustainability and Environmental Responsibility",
-      "description": "Lufthansa is implementing various measures to reduce emissions, including the use of sustainable aviation fuel (SAF) and fleet modernization.",
-      "evidence": "Klima und Umwelt - Lufthansa Group: Klima und Umwelt - Lufthansa Group",
+      "title": "Enhance Loyalty via Marriott Bonvoy Partnership",
+      "description": "Expand the Miles & More program by offering Marriott Bonvoy benefits, creating a seamless travel‑lifestyle ecosystem that boosts customer retention and cross‑industry revenue.",
+      "evidence": "Lufthansa Group s Miles & More and Marriott Bonvoy partner to enhance loyalty experience",
+      "impact": "Medium",
+      "confidence_score": 8
+    }
+  ],
+  "trends": [
+    {
+      "title": "Passenger Growth",
+      "description": "Lufthansa is experiencing a notable increase in passenger numbers, reflecting broader demand for air travel and the airline’s expanding route network.",
+      "evidence": "More passengers fly Lufthansa - Times of Malta",
       "impact": "High",
       "confidence_score": 9
     },
     {
-      "title": "Digital Transformation and Innovation",
-      "description": "Lufthansa is embracing digital transformation through initiatives such as the development of a cloud platform for optimizing maintenance, AI-powered innovations, and customer-facing chatbots.",
-      "evidence": "Lufthansa CIO Dr Roland Schütz describes the airline s digital...   CIO: Lufthansa CIO Dr Roland Schütz describes the airline s digital...   CIO",
+      "title": "Leisure Travel Expansion",
+      "description": "The airline’s leisure unit is growing faster than its core business, indicating a strategic shift toward vacation and short‑haul travel segments.",
+      "evidence": "Deutsche Lufthansa sees growth in leisure unit as airline struggles - business-standard.com",
       "impact": "High",
-      "confidence_score": 9
+      "confidence_score": 8
+    },
+    {
+      "title": "Sustainability Initiatives",
+      "description": "Lufthansa is investing in sustainable aviation fuels and other green measures to cut CO₂ emissions, positioning itself as a climate‑conscious carrier.",
+      "evidence": "Green Fares More sustainable air travel Lufthansa",
+      "impact": "Medium‑High",
+      "confidence_score": 8
+    },
+    {
+      "title": "AI‑Driven Innovation",
+      "description": "The airline is deploying AI across operations—from route planning to customer service—to improve efficiency and environmental performance.",
+      "evidence": "AI in aviation Smarter travel Lufthansa",
+      "impact": "Medium‑High",
+      "confidence_score": 7
     }
   ]
 }

@@ -11,12 +11,17 @@ torchaudio
 sentence-transformers
 transformers
 python-dotenv
+langdetect
+
+# AI Agent Layer (LangGraph)
+langgraph
+langgraph-checkpoint-sqlite
 
 # Database & Vector Storage
 chromadb
 
 # Data Collection & Scraping
-duckduckgo_search
+ddgs
 wikipedia-api
 feedparser
 beautifulsoup4

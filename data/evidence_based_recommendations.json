@@ -1,57 +1,57 @@
 {
   "recommendations": [
     {
-      "recommendation": "Mitigate Pilot Strike Risks",
+      "recommendation": "Implement a comprehensive fuel hedging and supplier diversification strategy to mitigate fuel price volatility and jet crack disruptions.",
       "supporting_evidence": [
-        "Germany news Lufthansa pilots back strike action - dw.com",
-        "Lufthansa bekommt Konkurrenz durch Air Belgium - DER SPIEGEL",
-        "Wie gut ist die Lufthansa im Vergleich zur europäischen Konkurrenz?"
-      ],
-      "expected_impact": {
-        "revenue_growth": "Low",
-        "market_differentiation": "Medium",
-        "customer_acquisition": "Low"
-      },
-      "risk_assessment": {
-        "financial_risk": "High",
-        "operational_risk": "High",
-        "strategic_risk": "Medium"
-      }
-    },
-    {
-      "recommendation": "Accelerate Digital Transformation",
-      "supporting_evidence": [
-        "Lufthansa Group invests in new technology to...",
-        "Trend Forecasting Case Study - Lufthansa Innovation Hub   Feedly",
-        "Lufthansa Technik Philippines encourages AI-based innovation"
+        "Fuel Price Volatility: Lufthansa warns 2026 profits could fall amid fuel price volatility - The Business Times",
+        "Jet Crack Impact on Fuel Supply: Lufthansa worried about jet crack - effect on fuel prices - AirInsight",
+        "Geopolitical Risks: Lufthansa Stock Tumbles Despite Record Earnings as Geopolitical and Labor Risks Cloud Outlook - AskTraders"
       ],
       "expected_impact": {
         "revenue_growth": "Medium",
-        "market_differentiation": "High",
-        "customer_acquisition": "High"
-      },
-      "risk_assessment": {
-        "financial_risk": "Low",
-        "operational_risk": "Medium",
-        "strategic_risk": "High"
-      }
-    },
-    {
-      "recommendation": "Develop a Competitive Pricing Strategy",
-      "supporting_evidence": [
-        "Lufthansa wagt nach Gewinnrückgang und Corona keine... - airliners.de",
-        "Klima und Umwelt - Lufthansa Group: Klima und Umwelt - Lufthansa Group",
-        "Newsroom Lufthansa Group - PressPage: Newsroom Lufthansa Group - PressPage"
-      ],
-      "expected_impact": {
-        "revenue_growth": "High",
-        "market_differentiation": "Medium",
+        "market_differentiation": "Low",
         "customer_acquisition": "Low"
       },
       "risk_assessment": {
         "financial_risk": "Medium",
         "operational_risk": "Low",
+        "strategic_risk": "Low"
+      }
+    },
+    {
+      "recommendation": "Accelerate fleet renewal and increase SAF usage to achieve CO₂ targets and reduce fuel costs.",
+      "supporting_evidence": [
+        "Accelerate Fleet Modernisation for CO₂ Targets: Nachhaltigkeit bei der Lufthansa Group – Spitzenbewertungen und ehrgeizige CO₂‑Ziele durch moderne Flottenstrategien",
+        "Adopt Sustainable Aviation Fuel & Carbon Removal: VIDEO 5 Nachhaltigkeit bei Lufthansa Cargo – Sustainable Aviation Fuel; Behind Deep Sky Lufthansa’s New Carbon Removal Strategy",
+        "Sustainability Initiatives: Green Fares More sustainable air travel Lufthansa"
+      ],
+      "expected_impact": {
+        "revenue_growth": "High",
+        "market_differentiation": "High",
+        "customer_acquisition": "Medium"
+      },
+      "risk_assessment": {
+        "financial_risk": "High",
+        "operational_risk": "Medium",
         "strategic_risk": "Medium"
+      }
+    },
+    {
+      "recommendation": "Scale chatbot-driven digital engagement and deepen Marriott Bonvoy partnership to enhance loyalty and capture leisure market.",
+      "supporting_evidence": [
+        "Digital Customer Engagement via Chatbots: Lufthansa CIO Dr Roland Schütz describes the airline’s digital… chatbot created for the Facebook Messenger platform",
+        "Enhance Loyalty via Marriott Bonvoy Partnership: Lufthansa Group s Miles & More and Marriott Bonvoy partner to enhance loyalty experience",
+        "Passenger Growth: More passengers fly Lufthansa - Times of Malta"
+      ],
+      "expected_impact": {
+        "revenue_growth": "High",
+        "market_differentiation": "Medium",
+        "customer_acquisition": "High"
+      },
+      "risk_assessment": {
+        "financial_risk": "Medium",
+        "operational_risk": "Low",
+        "strategic_risk": "Low"
       }
     }
   ]

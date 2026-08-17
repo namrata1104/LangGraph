@@ -1,87 +1,92 @@
 {
   "news_sentiment": {
-    "positive": 58,
-    "negative": 41,
-    "neutral": 213
+    "positive": 64,
+    "negative": 24,
+    "neutral": 227
   },
   "public_sentiment": {
-    "positive": 7,
-    "negative": 16,
-    "neutral": 20
+    "positive": 4,
+    "negative": 14,
+    "neutral": 21
   },
   "sentiment_trends": {
-    "2026-06": {
-      "positive": 7,
-      "negative": 26,
-      "neutral": 82
+    "2026-08": {
+      "positive": 9,
+      "negative": 9,
+      "neutral": 69
+    },
+    "2026-07": {
+      "positive": 1,
+      "negative": 0,
+      "neutral": 29
     },
     "2026-04": {
       "positive": 0,
-      "negative": 2,
-      "neutral": 9
-    },
-    "2025-10": {
-      "positive": 1,
-      "negative": 2,
-      "neutral": 5
-    },
-    "2025-09": {
-      "positive": 3,
       "negative": 1,
       "neutral": 8
     },
     "2026-05": {
-      "positive": 3,
-      "negative": 1,
-      "neutral": 18
-    },
-    "2026-01": {
       "positive": 1,
       "negative": 0,
-      "neutral": 2
-    },
-    "2026-03": {
-      "positive": 1,
-      "negative": 2,
-      "neutral": 16
-    },
-    "2025-11": {
-      "positive": 0,
-      "negative": 0,
-      "neutral": 1
+      "neutral": 11
     },
     "2025-12": {
       "positive": 0,
       "negative": 0,
-      "neutral": 5
-    },
-    "2025-08": {
-      "positive": 2,
-      "negative": 0,
       "neutral": 4
     },
-    "2025-03": {
+    "2025-09": {
       "positive": 3,
+      "negative": 1,
+      "neutral": 11
+    },
+    "2025-10": {
+      "positive": 2,
+      "negative": 2,
+      "neutral": 5
+    },
+    "2026-01": {
+      "positive": 1,
       "negative": 0,
       "neutral": 3
     },
-    "2025-07": {
-      "positive": 2,
+    "2026-03": {
+      "positive": 3,
+      "negative": 2,
+      "neutral": 14
+    },
+    "2026-06": {
+      "positive": 0,
       "negative": 0,
       "neutral": 4
     },
-    "2024-03": {
-      "positive": 3,
-      "negative": 0,
-      "neutral": 1
-    },
-    "2025-01": {
+    "2025-11": {
       "positive": 0,
       "negative": 0,
       "neutral": 2
     },
+    "2025-08": {
+      "positive": 2,
+      "negative": 0,
+      "neutral": 2
+    },
+    "2025-03": {
+      "positive": 4,
+      "negative": 1,
+      "neutral": 4
+    },
+    "2024-11": {
+      "positive": 0,
+      "negative": 0,
+      "neutral": 1
+    },
     "2025-05": {
       "positive": 0,
+      "negative": 0,
+      "neutral": 1
+    },
+    "2024-03": {
+      "positive": 2,
       "negative": 0,
       "neutral": 1
     },
@@ -90,44 +95,44 @@
       "negative": 1,
       "neutral": 3
     },
-    "2023-11": {
+    "2025-01": {
       "positive": 0,
+      "negative": 0,
+      "neutral": 1
+    },
+    "2025-07": {
+      "positive": 2,
       "negative": 0,
       "neutral": 2
     },
-    "2017-03": {
-      "positive": 1,
+    "2026-02": {
+      "positive": 0,
+      "negative": 1,
+      "neutral": 1
+    },
+    "2025-02": {
+      "positive": 0,
       "negative": 0,
       "neutral": 1
     },
     "2019-11": {
       "positive": 0,
-      "negative": 1,
-      "neutral": 1
-    },
-    "2026-02": {
-      "positive": 0,
-      "negative": 1,
-      "neutral": 0
-    },
-    "2024-10": {
-      "positive": 1,
       "negative": 0,
       "neutral": 1
+    },
+    "2024-10": {
+      "positive": 2,
+      "negative": 0,
+      "neutral": 0
     },
     "2024-07": {
       "positive": 1,
       "negative": 0,
-      "neutral": 1
-    },
-    "2025-06": {
-      "positive": 1,
-      "negative": 0,
-      "neutral": 1
+      "neutral": 2
     },
     "2023-03": {
-      "positive": 2,
-      "negative": 1,
+      "positive": 3,
+      "negative": 2,
       "neutral": 1
     },
     "2023-07": {
@@ -136,53 +141,58 @@
       "neutral": 1
     },
     "2022-10": {
-      "positive": 0,
+      "positive": 1,
       "negative": 0,
       "neutral": 1
+    },
+    "2023-11": {
+      "positive": 2,
+      "negative": 0,
+      "neutral": 0
     },
     "2024-05": {
       "positive": 0,
       "negative": 0,
       "neutral": 1
     },
-    "2022-05": {
+    "2022-12": {
       "positive": 0,
-      "negative": 1,
+      "negative": 0,
+      "neutral": 1
+    },
+    "2017-10": {
+      "positive": 1,
+      "negative": 0,
       "neutral": 0
     },
-    "2017-04": {
-      "positive": 1,
-      "negative": 1,
+    "2022-05": {
+      "positive": 0,
+      "negative": 2,
       "neutral": 0
+    },
+    "2019-07": {
+      "positive": 0,
+      "negative": 0,
+      "neutral": 1
     },
     "2021-03": {
       "positive": 0,
       "negative": 0,
       "neutral": 3
     },
-    "2017-11": {
-      "positive": 1,
-      "negative": 0,
-      "neutral": 0
-    },
-    "2018-10": {
+    "2019-04": {
       "positive": 0,
       "negative": 1,
       "neutral": 0
     },
-    "2020-08": {
-      "positive": 0,
-      "negative": 1,
-      "neutral": 0
-    },
-    "2015-12": {
+    "2017-03": {
       "positive": 1,
       "negative": 0,
       "neutral": 0
     },
-    "2023-08": {
+    "2017-04": {
       "positive": 0,
-      "negative": 0,
+      "negative": 1,
       "neutral": 1
     },
     "2007-10": {

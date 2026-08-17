@@ -9,10 +9,62 @@ import requests
 import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Anchor every data/asset path to this file's own directory, not the
+# process's current working directory - otherwise the dashboard only works
+# when launched from inside the project folder (e.g. after `cd`), and
+# silently fails to find storage/data/assets when run via an absolute path
+# from anywhere else.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Same backend-agnostic config as notebooks/agent_graph.ipynb's tool_llm,
+# so the dashboard's live query uses whatever LLM_BACKEND is actually
+# configured in .env instead of a hardcoded local Ollama call.
+LLM_BACKEND      = os.getenv("LLM_BACKEND", "openai_compatible")
+LLM_MODEL        = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
+OLLAMA_HOST      = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+OPENAI_BASE_URL  = os.getenv("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
+OPENAI_API_KEY   = os.getenv("OPENAI_API_KEY", "not-needed")
+
+
+def _strip_thinking(text):
+    """Reasoning models wrap chain-of-thought in <think> tags ahead of the
+    real answer - drop it so the dashboard doesn't display raw reasoning."""
+    if "</think>" in text:
+        return text.split("</think>", 1)[-1].strip()
+    return text
+
+
+def call_llm(prompt, temperature=0.3):
+    if LLM_BACKEND == "ollama":
+        r = requests.post(
+            f"{OLLAMA_HOST}/api/chat",
+            json={"model": LLM_MODEL,
+                  "messages": [{"role": "user", "content": prompt}],
+                  "stream": False, "options": {"temperature": temperature}},
+            timeout=300,
+        )
+        r.raise_for_status()
+        return _strip_thinking(r.json()["message"]["content"])
+
+    r = requests.post(
+        f"{OPENAI_BASE_URL}/chat/completions",
+        headers={"Authorization": f"Bearer {OPENAI_API_KEY}"},
+        json={"model": LLM_MODEL,
+              "messages": [{"role": "user", "content": prompt}],
+              "temperature": temperature, "max_tokens": 2048},
+        timeout=300,
+    )
+    r.raise_for_status()
+    return _strip_thinking(r.json()["choices"][0]["message"]["content"])
+
 
 @st.cache_resource
 def load_models():
-    chroma_client = chromadb.PersistentClient(path="storage/chromadb")
+    chroma_client = chromadb.PersistentClient(path=os.path.join(BASE_DIR, "storage/chromadb"))
     collection = chroma_client.get_collection("lufthansa_intelligence")
     model = SentenceTransformer(
         "paraphrase-multilingual-MiniLM-L12-v2",
@@ -23,13 +75,41 @@ def load_models():
 live_collection, live_model = load_models()
 
 
+
+# Cosine distance cutoff for "is this question even about Lufthansa".
+# Calibrated against this collection: on-topic questions (risks, CEO
+# strategy, financials) land the closest document at 0.28-0.43. Off-topic
+# ones (Tesla, pizza recipes, football) never get closer than ~0.67, even
+# though ChromaDB always returns its top-5 "closest" matches regardless of
+# whether anything is actually close. Without this gate, an unrelated
+# question still reaches the LLM with 5 loosely-related documents, and the
+# model will confidently stitch a "Lufthansa angle" out of them instead of
+# admitting the question isn't covered.
+RELEVANCE_DISTANCE_CUTOFF = 0.55
+
+
 def live_search_and_recommend(question):
     # Step 1: Retrieve - semantic search in ChromaDB
     query_embedding = live_model.encode([question]).tolist()
-    results = live_collection.query(query_embeddings=query_embedding, n_results=5)
+    results = live_collection.query(
+        query_embeddings=query_embedding, n_results=5,
+        include=["metadatas", "documents", "distances"],
+    )
+
+    distances = results["distances"][0]
+    metadatas = results["metadatas"][0]
+
+    if not distances or min(distances) > RELEVANCE_DISTANCE_CUTOFF:
+        return (
+            "That doesn't look related to Lufthansa or anything in this "
+            "knowledge base, so I'm not going to guess. Try asking about "
+            "Lufthansa's risks, opportunities, market trends, financials, "
+            "or operations instead.",
+            [],
+        )
 
     docs_text = ""
-    for metadata, text in zip(results["metadatas"][0], results["documents"][0]):
+    for metadata, text in zip(metadatas, results["documents"][0]):
         docs_text += f"- {metadata['title']}: {text}\n\n"
 
     # Step 2: Generate - send retrieved docs to LLM
@@ -40,14 +120,14 @@ Question: {question}
 Relevant documents (some may be in German, respond in English):
 {docs_text}
 
-Provide a clear, evidence-based answer with a specific recommendation."""
+Provide a clear, evidence-based answer with a specific recommendation.
+Only use what's actually in the documents above - if they don't really
+answer the question, say so plainly instead of guessing or padding the
+answer with unsupported claims."""
 
-    response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={"model": "llama3.1:8b", "prompt": prompt, "stream": False}
-    )
+    answer = call_llm(prompt)
 
-    return response.json()["response"], results["metadatas"][0]
+    return answer, metadatas
 # ── Lufthansa Brand Styling ──────────────────────────
 # ── Lufthansa Brand Styling ──────────────────────────
 st.markdown("""
@@ -112,14 +192,14 @@ st.set_page_config(
 st.title("✈️ Lufthansa Group — Executive Intelligence Dashboard")
 st.markdown("AI-powered strategic intelligence for executive decision-making")
 
-st.image("assets/lufthansaannounces1_1776846116 (1).jpg", width="stretch")
+st.image(os.path.join(BASE_DIR, "assets/lufthansaannounces1_1776846116 (1).jpg"), width="stretch")
 
 st.divider()
 # ── Load all data ─────────────────────────────────────────────
 @st.cache_data
 def load_data():
     import chromadb
-    chroma_client = chromadb.PersistentClient(path="storage/chromadb")
+    chroma_client = chromadb.PersistentClient(path=os.path.join(BASE_DIR, "storage/chromadb"))
     collection = chroma_client.get_collection("lufthansa_intelligence")
     data = collection.get()
 
@@ -133,13 +213,13 @@ def load_data():
             "date": data["metadatas"][i]["date"]
         })
 
-    with open("data/intelligence_results.json") as f:
+    with open(os.path.join(BASE_DIR, "data/intelligence_results.json")) as f:
         intelligence = json.load(f)
-    with open("data/sentiment_results.json") as f:
+    with open(os.path.join(BASE_DIR, "data/sentiment_results.json")) as f:
         sentiment = json.load(f)
-    with open("data/evidence_based_recommendations.json") as f:
+    with open(os.path.join(BASE_DIR, "data/evidence_based_recommendations.json")) as f:
         recommendations = json.load(f)
-    with open("data/ceo_recommendation.txt") as f:
+    with open(os.path.join(BASE_DIR, "data/ceo_recommendation.txt")) as f:
         ceo_briefing = f.read()
     return documents, intelligence, sentiment, recommendations, ceo_briefing
 
@@ -316,9 +396,10 @@ if st.button("Ask Me"):
         st.subheader("Answer")
         st.write(answer)
 
-        st.subheader("Evidence Used")
-        for doc in evidence:
-            st.caption(f"- {doc['title']} ({doc['source']})")
+        if evidence:
+            st.subheader("Evidence Used")
+            for doc in evidence:
+                st.caption(f"- {doc['title']} ({doc['source']})")
     else:
         st.warning("Please type a question first.")
 
