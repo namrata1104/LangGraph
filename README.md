@@ -39,50 +39,19 @@ This project builds an AI Strategic Intelligence Agent for Lufthansa Group that:
 
 ```mermaid
 flowchart TB
-    subgraph Collection["Data Collection Layer"]
-        direction LR
-        A1[DuckDuckGo]
-        A2[Wikipedia<br/>EN + DE]
-        A3[Google News<br/>RSS]
-        A4[Reddit RSS]
-    end
+    A[Data Collection<br/>DuckDuckGo · Wikipedia EN/DE · Google News RSS · Reddit RSS]
+    B[Processing<br/>clean · deduplicate · filter · embed]
+    C[(ChromaDB<br/>Knowledge Repository)]
+    D[AI Agent Layer<br/>LangGraph state graph]
+    E[Sentiment Analysis]
+    F[Streamlit Dashboard]
 
-    Processing["Processing Layer<br/>clean · deduplicate · filter · embed"]
-
-    C1[(ChromaDB<br/>Knowledge Repository)]
-
-    subgraph AgentLayer["AI Agent Layer (agent_graph.ipynb) — LangGraph state graph"]
-        direction TB
-        G1[Plan → Retrieve → Analyze<br/>risks / opportunities / trends<br/>in parallel]
-        G2[Plan → Brief → Recommend]
-        GV{Validate}
-        G1 --> G2 --> GV
-        GV -->|"issue found,<br/>retries left"| G2
-        GV -->|"evidence-shaped issue,<br/>retrieval budget left"| G1
-
-        subgraph Tools["Shared Tools"]
-            direction LR
-            T1[tool_search<br/>ChromaDB query]
-            T2[tool_llm<br/>backend-agnostic LLM call]
-            T3[tool_validate<br/>rule-based check]
-        end
-
-        G1 -.calls.-> T1
-        G1 -.calls.-> T2
-        G2 -.calls.-> T2
-        GV -.calls.-> T3
-    end
-
-    Sentiment[Sentiment Analysis<br/>sentiment_analysis.ipynb]
-
-    Presentation["Presentation Layer<br/>Streamlit Dashboard · Live Strategic Query"]
-
-    A1 & A2 & A3 & A4 --> Processing --> C1
-    C1 --> G1
-    C1 --> Sentiment
-    GV --> Presentation
-    Sentiment --> Presentation
+    A --> B --> C
+    C --> D --> F
+    C --> E --> F
 ```
+
+Six stages, one direction: four live sources feed the processing step, processing writes into ChromaDB, and ChromaDB is the one shared knowledge base that both the AI agent and sentiment analysis read from independently — everything meets back up on the dashboard. The node-by-node detail of what happens inside the AI Agent Layer box is in the [Data Flow Diagram](#data-flow-diagram) right below.
 
 **Reasoning engine:** All LLM-based reasoning (AI Agent Layer, Live Strategic Query) goes through `tool_llm`, a single backend-agnostic function that reads `LLM_BACKEND` from `.env` and speaks either Ollama's local API or any OpenAI-compatible chat-completions endpoint. Currently configured: **`openai/gpt-oss-20b` via Groq's free tier** — an open-weight model (Apache 2.0, released by OpenAI), served over a hosted API rather than run locally, which still satisfies the project requirement that the reasoning engine must not be a paid commercial LLM API (that requirement is about the *model* not being proprietary — GPT-4/Claude/Gemini-class — not about where it's physically executed). See [Design Decisions](#design-decisions) for the full reasoning behind this specific model, including the three alternatives that were tried and measured first.
 
@@ -172,44 +141,7 @@ A single prompt-to-response call — User -> Prompt -> LLM + RAG -> Response —
 
 ### Architecture
 
-`notebooks/agent_graph.ipynb` implements the same six agentic capabilities as an explicit **LangGraph state graph** — eleven nodes and two deterministic routers, compiled with a SQLite checkpointer so a crash or kernel restart resumes from the failed node instead of re-running every LLM call. The diagram below is generated directly from the compiled graph (`graph.get_graph().draw_mermaid()`), so it cannot drift from the actual code:
-
-```mermaid
-graph TD;
-	__start__([<p>__start__</p>]):::first
-	plan_market(plan_market)
-	retrieve(retrieve)
-	analyze_risks(analyze_risks)
-	analyze_opportunities(analyze_opportunities)
-	analyze_trends(analyze_trends)
-	join_analysis(join_analysis)
-	plan_recommend(plan_recommend)
-	brief(brief)
-	recommend(recommend)
-	validate(validate)
-	finalize(finalize)
-	__end__([<p>__end__</p>]):::last
-	__start__ --> plan_market;
-	analyze_opportunities --> join_analysis;
-	analyze_risks --> join_analysis;
-	analyze_trends --> join_analysis;
-	brief --> recommend;
-	join_analysis -.-> finalize;
-	join_analysis -.-> plan_recommend;
-	plan_market --> retrieve;
-	plan_recommend --> brief;
-	recommend --> validate;
-	retrieve --> analyze_opportunities;
-	retrieve --> analyze_risks;
-	retrieve --> analyze_trends;
-	validate -.-> finalize;
-	validate -.-> recommend;
-	validate -.-> retrieve;
-	finalize --> __end__;
-	classDef default fill:#f2f0ff,line-height:1.2
-	classDef first fill-opacity:0
-	classDef last fill:#bfb6fc
-```
+`notebooks/agent_graph.ipynb` implements the same six agentic capabilities as an explicit **LangGraph state graph** — eleven nodes and two deterministic routers, compiled with a SQLite checkpointer so a crash or kernel restart resumes from the failed node instead of re-running every LLM call. The node-level flow, including both retry loops, is in the [Data Flow Diagram](#data-flow-diagram) above; here's what each node in it actually does:
 
 **`plan_market`** asks the LLM for one search query per category (risks, opportunities, trends) — content only, validated against a strict shape with a hardcoded fallback if the model returns anything unusable. **`retrieve`** calls `tool_search` for each category. **`analyze_risks`/`analyze_opportunities`/`analyze_trends`** fan out in parallel, each calling `tool_llm` to extract structured findings from its slice of retrieved evidence. **`join_analysis`** is a pure sync node with no LLM call — every parallel branch must land here before the graph decides what to do next, which is what makes the "abort if nothing was found" check actually work (a conditional edge hung off just one of three parallel branches wouldn't gate the other two). **`plan_recommend` → `brief` → `recommend`** synthesize the executive briefing and draft exactly three recommendations, then **`validate`** — a rule-based, non-LLM check — verifies them before `finalize` writes the dashboard's data files.
 
@@ -323,6 +255,5 @@ lufthansa_intelligence_langgraph/
    OPENAI_API_KEY=your_groq_api_key      # free, no card, from console.groq.com
    LLM_MODEL=openai/gpt-oss-20b
    ```
-   To run fully locally instead, install [Ollama](https://ollama.com), pull a model (`ollama pull llama3.1:8b`), and set `LLM_BACKEND=ollama` — `tool_llm` reads this at runtime, no code changes needed either way.
 4. Run the notebooks in order — `data_collection` -> `processing` -> `sentiment_analysis` -> `agent_graph` — to collect data, build the knowledge repository, classify sentiment, and run the agent layer
 5. Launch the dashboard: `streamlit run app.py`
